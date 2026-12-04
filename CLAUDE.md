@@ -7,10 +7,10 @@ Roguelike de navegador com um pato pixelado. Arquivo único: `index.html` (HTML 
 - Resolução lógica 320x180; o canvas é escalado para a resolução real da tela (sprites pixelados, texto nítido). Posições são arredondadas para o pixel real com `sp()` (movimento suave). Os fundos dos mapas são pixel art na mesma escala do pato, desenhados em `drawBG` com as cores de `BIOMES[].pal` e `.bd`; pontes/aberturas só aparecem nos lados com porta (`drawDoors`). Inimigos e chefes usam `sprO` (contorno) com dois quadros em `fr`. `ferramentas/gen_bg.py` é o gerador antigo de fundos em alta resolução e não é mais usado pelo jogo.
 - Loop com passo fixo de 60 Hz (`update(dt)` e `render()` separados).
 - Sprites são definidos como texto (função `spr`) e a paleta fica em `PAL`.
-- Dados extensíveis em tabelas: `ENEMIES` (inimigos), `BIOMES` (mapas a cada 10 salas e seus chefões), `WEAPONS` (armas do pato), `BOSSES` (ordem dos chefes), `UPS` (upgrades da run), `PERM` (upgrades permanentes do Ninho), `SFX` (sons sintetizados), `MUS` (músicas).
-- Curva de dificuldade concentrada na seção DIFICULDADE (`hpMul`, `enemyCount`, `spdMul`, `fireMul`, `pickEnemy`).
+- Dados extensíveis em tabelas: `ENEMIES` (inimigos), `BIOMES` (mapas a cada 10 salas e seus chefões), `WEAPONS` (armas do pato), `BOSSES` (ordem dos chefes), `UPS` (upgrades da run), `PERM` (upgrades permanentes do Ninho, pagos com penas), `BAKERY` (Padaria, paga com pães dos chefões), `SFX` (sons sintetizados), `MUS` (trilhas por mapa, geradas frase a frase em `genPhrase`).
+- Curva de dificuldade concentrada na seção DIFICULDADE (`hpMul`, `enemyCount`, `spdMul`, `fireMul`, `shotMul`, `eliteChance`, `pickEnemy`). Vida máxima limitada por `MAXHP` (8). O pato só atira em inimigos dentro de `P.range` e com linha de visão (`sees`).
 - Entradas (teclado, toque, controle) viram ações em `press()`: up/down/left/right/ok/back/pause/mute/n1-n3.
-- localStorage só com duas chaves, sempre dentro de try/catch: `pato_best` (recorde) e `pato_save` (penas, upgrades permanentes e opções).
+- localStorage só com duas chaves, sempre dentro de try/catch: `pato_best` (recorde) e `pato_save` (penas, pães, upgrades do Ninho e da Padaria, e opções).
 - Textos do jogo em português do Brasil.
 - Cuidar do desempenho: evitar criar objetos pesados dentro do loop e manter o limite de partículas.
 
