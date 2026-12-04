@@ -1,6 +1,6 @@
 {
   "name": "rougue-pato",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Roguelike de um pato pixelado que quer o pão de volta",
   "main": "main.js",
   "author": "Seu Nome",

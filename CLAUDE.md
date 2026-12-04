@@ -4,10 +4,10 @@ Roguelike de navegador com um pato pixelado. Arquivo único: `index.html` (HTML 
 
 ## Regras do projeto
 - Manter tudo em um único `index.html`, sem bibliotecas externas.
-- Resolução lógica 320x180; o canvas é escalado para a resolução real da tela (sprites pixelados, texto nítido).
+- Resolução lógica 320x180; o canvas é escalado para a resolução real da tela (sprites pixelados, texto nítido). Posições são arredondadas para o pixel real com `sp()` (movimento suave). Imagens de fundo dos mapas (1920x1080, JPEG embutido no último `<script>`, em `loadFundos`) são desenhadas em resolução cheia; `gen_bg.py` (Python, numpy + Pillow, só para desenvolvimento) gera essas imagens.
 - Loop com passo fixo de 60 Hz (`update(dt)` e `render()` separados).
 - Sprites são definidos como texto (função `spr`) e a paleta fica em `PAL`.
-- Dados extensíveis em tabelas: `ENEMIES` (inimigos), `BOSSES` (ordem dos chefes), `UPS` (upgrades da run), `PERM` (upgrades permanentes do Ninho), `SFX` (sons sintetizados), `MUS` (músicas).
+- Dados extensíveis em tabelas: `ENEMIES` (inimigos), `BIOMES` (mapas a cada 10 salas e seus chefões), `WEAPONS` (armas do pato), `BOSSES` (ordem dos chefes), `UPS` (upgrades da run), `PERM` (upgrades permanentes do Ninho), `SFX` (sons sintetizados), `MUS` (músicas).
 - Curva de dificuldade concentrada na seção DIFICULDADE (`hpMul`, `enemyCount`, `spdMul`, `fireMul`, `pickEnemy`).
 - Entradas (teclado, toque, controle) viram ações em `press()`: up/down/left/right/ok/back/pause/mute/n1-n3.
 - localStorage só com duas chaves, sempre dentro de try/catch: `pato_best` (recorde) e `pato_save` (penas, upgrades permanentes e opções).
