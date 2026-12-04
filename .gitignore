@@ -1,0 +1,14 @@
+# IntelliJ / JetBrains
+.idea/
+*.iml
+out/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Node (caso use ferramentas no futuro)
+node_modules/
+
+# Segredos
+.env
