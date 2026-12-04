@@ -4,7 +4,7 @@ Roguelike de navegador com um pato pixelado. Arquivo único: `index.html` (HTML 
 
 ## Regras do projeto
 - Manter tudo em um único `index.html`, sem bibliotecas externas.
-- Resolução lógica 320x180; o canvas é escalado para a resolução real da tela (sprites pixelados, texto nítido). Posições são arredondadas para o pixel real com `sp()` (movimento suave). Imagens de fundo dos mapas (1920x1080, JPEG embutido no último `<script>`, em `loadFundos`) são desenhadas em resolução cheia; `ferramentas/gen_bg.py` (Python, numpy + Pillow, só para desenvolvimento) gera essas imagens.
+- Resolução lógica 320x180; o canvas é escalado para a resolução real da tela (sprites pixelados, texto nítido). Posições são arredondadas para o pixel real com `sp()` (movimento suave). Os fundos dos mapas são pixel art na mesma escala do pato, desenhados em `drawBG` com as cores de `BIOMES[].pal` e `.bd`; pontes/aberturas só aparecem nos lados com porta (`drawDoors`). Inimigos e chefes usam `sprO` (contorno) com dois quadros em `fr`. `ferramentas/gen_bg.py` é o gerador antigo de fundos em alta resolução e não é mais usado pelo jogo.
 - Loop com passo fixo de 60 Hz (`update(dt)` e `render()` separados).
 - Sprites são definidos como texto (função `spr`) e a paleta fica em `PAL`.
 - Dados extensíveis em tabelas: `ENEMIES` (inimigos), `BIOMES` (mapas a cada 10 salas e seus chefões), `WEAPONS` (armas do pato), `BOSSES` (ordem dos chefes), `UPS` (upgrades da run), `PERM` (upgrades permanentes do Ninho), `SFX` (sons sintetizados), `MUS` (músicas).
@@ -21,7 +21,7 @@ Abrir `index.html` no navegador (teclado: WASD/setas, Espaço quack, P/Esc pausa
 Antes de cada `git push`, resuma as mudanças e peça confirmação.
 
 ## Pastas
-`index.html` fica na raiz (navegador e GitHub Pages). `desktop/main.js` (Electron), `ferramentas/servidor.js` (rede local), `ferramentas/gen_bg.py` (gera os fundos em `ferramentas/fundos/`), `docs/TODO.md`. Os `.bat` ficam na raiz para duplo clique.
+`index.html` fica na raiz (navegador e GitHub Pages). `desktop/main.js` (Electron), `ferramentas/servidor.js` (rede local), `ferramentas/gen_bg.py` (gerador antigo de fundos, não usado), `docs/TODO.md`. Os `.bat` ficam na raiz para duplo clique.
 
 ## Desktop
 `desktop/main.js` e `package.json` empacotam o `index.html` com Electron (`npm start`, `npm run dist:portable`, `npm run dist:win`). `ferramentas/servidor.js` (`npm run servir`) serve o jogo na rede local. O jogo não depende do Electron e continua rodando direto no navegador. Não adicionar dependências de runtime.

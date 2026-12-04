@@ -24,7 +24,7 @@ INICIAR-JOGO.bat    abre o jogo como programa (Windows)
 CRIAR-EXE.bat       gera o .exe portátil em dist/
 package.json        configuração do Electron e dos comandos npm
 desktop/            main.js: a janela do programa (Electron)
-ferramentas/        servidor.js (jogar na rede local) e gen_bg.py (gera os fundos dos mapas)
+ferramentas/        servidor.js (jogar na rede local) e gen_bg.py (gerador antigo de fundos, não usado)
 docs/               TODO.md e anotações
 ```
 
