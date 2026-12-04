@@ -13,7 +13,7 @@ Roguelike de navegador com um pato pixelado. Arquivo único: `index.html` (HTML 
 - Cuidar do desempenho: evitar criar objetos pesados dentro do loop e manter o limite de partículas.
 
 ## Como testar
-Abrir `index.html` no navegador (teclado: WASD/setas, P pausa, M som; touch: arrastar).
+Abrir `index.html` no navegador (teclado: WASD/setas, Espaço quack, P pausa, M som; touch: arrastar, botão do pato para o quack).
 
 ## Fluxo de trabalho
 Antes de cada `git push`, resuma as mudanças e peça confirmação.

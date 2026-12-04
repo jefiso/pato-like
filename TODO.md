@@ -1,9 +1,9 @@
 # Próximas mecânicas
 
 ## Combate
-- [ ] Inimigo que atira (corvo) com projéteis desviáveis
-- [ ] Ataque especial do pato (quack em área) com recarga
-- [ ] Chefes diferentes a cada 5 salas
+- [x] Inimigo que atira (corvo) com projéteis desviáveis
+- [x] Ataque especial do pato (quack em área) com recarga
+- [x] Chefes diferentes a cada 5 salas
 
 ## Progressão
 - [ ] Itens que caem dos inimigos (corações, moedas)
