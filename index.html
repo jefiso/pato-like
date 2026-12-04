@@ -41,6 +41,12 @@ const DUCKF=[DUCK,spr(DUCK_TOP.concat(["..oo....oo.."])),DUCK,spr(DUCK_TOP.conca
 const SLIME=spr(["..........","...gggg...","..gggggg..",".gwkggwkg.",".gggggggg.","gggggggggg","gddddddddg",".dddddddd."]);
 const FOX=spr(["..r....r..",".rrr..rrr.",".rrrrrrrr.",".rkrrrrkr.",".rrrwwrrr.","..rrwwrr..","...rrrr...","...r..r..."]);
 const CROW=spr(["....kkk...","...kkwko..","...kkkkoo.","kk.kkkk...","kkkkeekk..",".kkeeeekk.","..kkkkkk..","...o..o..."]);
+const BOAR=spr(["...nnnn...","..nnnnnnn.",".nnnnnnnnn","wknnnnnnnn","nnnnnnnnnn",".wnnnnnnn.","..n.n.n.n."]);
+const SHROOM=spr(["..hhhhhh..",".hhwhhwhh.","hhhhhhhhhh","hwhhhhhhwh","..tttttt..","..tkttkt..","..tttttt..","...tttt..."]);
+const FROG=spr([".gg....gg.","gwkg..gkwg","gggggggggg",".gggggggg.","gddddddddg",".dd....dd.","dd......dd"]);
+const MOSQ=spr(["..b...b...","...b.b....","....kk....","..kkkkkkh.","...kkk....","..k...k..."]);
+const RAT=spr(["..ss......",".sksss....","ssssssss..",".sssssss.h","..s..s.hh."]);
+const PIGEON=spr(["....sss...","...sskso..","...ssss...","ss.ssss...","sssseess..",".sseeeess.","..ssssss..","...o..o..."]);
 const HEART=spr([".hh.hh.","hhhhhhh","hhhhhhh",".hhhhh.","..hhh..","...h..."]);
 const HEART0=spr([".ee.ee.","eeeeeee","eeeeeee",".eeeee.","..eee..","...e..."]);
 const COIN=spr([".ccc.","ccycc","ccycc","ccycc",".ccc."]);
@@ -60,14 +66,14 @@ const B_POP=spr([".w.","wyw",".w."]);
 
 /* ===== FUNDO (pré-renderizado; RBG = fundo + obstáculos da sala atual) ===== */
 const BG=document.createElement('canvas');BG.width=W;BG.height=H;
-(function(){
+function drawBG(m){
   const b=BG.getContext('2d');
-  for(let y=0;y<H;y+=16)for(let x=0;x<W;x+=16){b.fillStyle=((x+y)/16)%2?'#3a5a40':'#34503a';b.fillRect(x,y,16,16)}
+  for(let y=0;y<H;y+=16)for(let x=0;x<W;x+=16){b.fillStyle=m.fl[((x+y)/16)%2];b.fillRect(x,y,16,16)}
   let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-  b.fillStyle='#4f7a52';for(let i=0;i<90;i++)b.fillRect((rnd()*W)|0,(rnd()*H)|0,1,2);
-  b.fillStyle='#1b263b';b.fillRect(0,0,W,MINY);b.fillRect(0,0,MINX,H);b.fillRect(MAXX,0,W-MAXX,H);b.fillRect(0,MAXY,W,H-MAXY);
+  for(let i=0;i<90;i++){b.fillStyle=m.tu[i%m.tu.length];b.fillRect((rnd()*W)|0,(rnd()*H)|0,1+(i%3===0&&m.tu.length>1?1:0),2)}
+  b.fillStyle=m.wl;b.fillRect(0,0,W,MINY);b.fillRect(0,0,MINX,H);b.fillRect(MAXX,0,W-MAXX,H);b.fillRect(0,MAXY,W,H-MAXY);
   b.fillStyle='#415a77';b.fillRect(MINX,MINY,MAXX-MINX,1);b.fillRect(MINX,MAXY-1,MAXX-MINX,1);b.fillRect(MINX,MINY,1,MAXY-MINY);b.fillRect(MAXX-1,MINY,1,MAXY-MINY);
-})();
+}
 const RBG=document.createElement('canvas');RBG.width=W;RBG.height=H;const rb=RBG.getContext('2d');
 
 /* ===== SALVAMENTO (só pato_best e pato_save, sempre em try/catch) ===== */
@@ -147,16 +153,37 @@ muteBtn.addEventListener('pointerdown',e=>e.stopPropagation());
 /* ===== DADOS: inimigos, upgrades, loja e ninho (adicione novos aqui) ===== */
 // ai: chase (padrão), shoot (atira mirando), dash (investida), summon (invoca gosmas), ring (rajadas)
 // cd: recarga da habilidade (s) | boss: nome do chefe | fly: voa (ignora pedras, lagos e espinhos)
-// coin: chance de soltar moeda (chefes: quantidade)
+// coin: chance de soltar moeda (chefes: quantidade) | fan: tiros em leque (ai shoot)
 const ENEMIES={
   slime:{spr:SLIME,hp:3,speed:22,r:5,k:1,col:'#4cc46a',coin:.45},
   fox:{spr:FOX,hp:2,speed:46,r:5,k:1,col:'#e8742c',coin:.55},
   crow:{spr:CROW,hp:2,speed:34,r:5,k:1,col:'#4a3b52',coin:.65,ai:'shoot',cd:2.4,fly:1},
+  boar:{spr:BOAR,hp:5,speed:30,r:6,k:1,col:'#8b5a2b',coin:.6,ai:'dash',cd:2.6},
+  shroom:{spr:SHROOM,hp:4,speed:0,r:5,k:1,col:'#e63946',coin:.5,ai:'shoot',cd:2.8,fan:5},
+  frog:{spr:FROG,hp:3,speed:26,r:5,k:1,col:'#4cc46a',coin:.5,ai:'dash',cd:1.3},
+  mosq:{spr:MOSQ,hp:1,speed:62,r:4,k:1,col:'#1a1a2e',coin:.4,fly:1},
+  rat:{spr:RAT,hp:2,speed:64,r:4,k:1,col:'#c9d1d9',coin:.5},
+  pigeon:{spr:PIGEON,hp:3,speed:36,r:5,k:1,col:'#c9d1d9',coin:.65,ai:'shoot',cd:2.2,fan:3,fly:1},
   kingslime:{spr:SLIME,hp:30,speed:17,r:14,k:3,col:'#2b8a48',coin:10,ai:'summon',cd:5,boss:'Rei Gosma'},
   alphafox:{spr:FOX,hp:24,speed:40,r:9,k:2,col:'#e8742c',coin:10,ai:'dash',cd:2.2,boss:'Raposa Alfa'},
   kingcrow:{spr:CROW,hp:22,speed:30,r:9,k:2,col:'#4a3b52',coin:10,ai:'ring',cd:2.2,boss:'Corvo Rei',fly:1}
 };
 const BOSSES=['kingslime','alphafox','kingcrow']; // um chefe a cada 5 salas, nesta ordem
+// mapas: um a cada 10 salas, nesta ordem (depois repete, mais difícil)
+// fl: piso (2 tons) | tu: detalhes do piso | rk: pedras (escuro, meio, claro) | lk: água (fundo, meio, brilho)
+// tr: armadilha | wl: parede | en: inimigos e pesos (o Lago usa a curva de pickEnemy)
+const BIOMES=[
+  {n:'Lago',fl:['#3a5a40','#34503a'],tu:['#4f7a52'],rk:['#3d4652','#6b7785','#9aa5b1'],lk:['#2b5d8a','#3e7cb1','#9ad1f5'],tr:'#2a3f2f',wl:'#1b263b'},
+  {n:'Floresta',fl:['#2f4a2a','#2a4325'],tu:['#5c8a3a','#8b5a2b'],rk:['#3a2414','#6b4423','#8b5a2b'],lk:['#1f4a6e','#2f6a99','#9ad1f5'],tr:'#22331c',wl:'#16200f',
+    en:[['slime',2],['fox',2],['boar',3],['shroom',2],['crow',1]]},
+  {n:'Pântano',fl:['#3d4a2e','#37432a'],tu:['#6b7a3a','#2e3a22'],rk:['#2f3d33','#4f6650','#7a9a7d'],lk:['#2e4a3a','#3f6650','#8fb89a'],tr:'#262f1d',wl:'#1a2016',
+    en:[['frog',3],['mosq',3],['slime',2],['shroom',1],['crow',1]]},
+  {n:'Cidade',fl:['#5a5f6b','#545966'],tu:['#6c727e','#474b55'],rk:['#5a3a1a','#8b5a2b','#b07a45'],lk:['#2b5d8a','#3e7cb1','#9ad1f5'],tr:'#40444d',wl:'#15171f',
+    en:[['rat',3],['pigeon',3],['fox',1],['boar',1],['mosq',1]]}
+];
+let bioIdx=-1;
+const bio=()=>BIOMES[((room-1)/10|0)%BIOMES.length];
+drawBG(BIOMES[0]);
 const UPS=[
   {n:'Migalha forte',d:'Dano +1',f:p=>p.dmg++},
   {n:'Quack rápido',d:'Tiro mais|rápido',f:p=>p.rate=Math.max(.12,p.rate*.82),ok:p=>p.rate>.12},
@@ -232,7 +259,7 @@ function pushOut(o,r){
 function newRun(){
   P={x:MIDX,y:MIDY,hp:5,max:5,spd:75,dmg:1,rate:.35,cd:0,multi:1,pierce:0,inv:0,face:1,bob:0,mv:false,qcd:0,qmax:6,qr:38,coins:0,swim:false,shopAt:-1,w:'crumb'};
   for(const u of PERM)for(let i=0;i<(SAVE.perm[u.id]||0);i++)u.f(P);
-  room=0;kills=0;bossKills=0;PT.length=0;MAP=[];sinceShop=0;sinceTreasure=0;
+  room=0;kills=0;bossKills=0;PT.length=0;bioIdx=-1;MAP=[];sinceShop=0;sinceTreasure=0;
   enterRoom('fight',0,0,null);
 }
 // tipo: fight | boss | shop | treasure; from = lado por onde o pato entra
@@ -243,6 +270,8 @@ function enterRoom(type,gx,gy,from){
   P.x=from==='l'?MINX+20:from==='r'?MAXX-20:MIDX;P.y=from==='u'?MINY+20:from==='d'?MAXY-20:MIDY;
   P.inv=Math.max(P.inv,.5);P.shopAt=-1;
   if(type==='fight'||type==='boss')genRoom(type);
+  const bi=((room-1)/10|0)%BIOMES.length,newBio=bi!==bioIdx;
+  if(newBio){bioIdx=bi;drawBG(BIOMES[bi])}
   drawRoomBG();
   banner=1.8;bannerSub='';bannerCol='#ffd23f';
   if(type==='boss'){
@@ -256,6 +285,7 @@ function enterRoom(type,gx,gy,from){
     else{chest={x:MIDX,y:MIDY,open:false};bannerTxt='TESOURO';bannerSub='abra o baú'}
     openDoors();
   }
+  if(newBio&&room>1&&type!=='boss'){bannerTxt=bio().n.toUpperCase();bannerSub='Mapa '+(((room-1)/10|0)+1);bannerCol='#9ad1f5';banner=2.4}
 }
 /* ===== DIFICULDADE (ajuste aqui) ===== */
 // vida dos inimigos: cresce devagar no começo e acelera depois da sala 6
@@ -264,6 +294,8 @@ const enemyCount=()=>Math.min(16,2+room);
 const spdMul=()=>1+Math.min(room,40)*.02;
 const fireMul=()=>1+Math.min(room,30)*.015; // corvos atiram mais rápido com o tempo
 function pickEnemy(){
+  const m=bio();
+  if(m.en){let t=0;for(const e of m.en)t+=e[1];let r=Math.random()*t;for(const e of m.en)if((r-=e[1])<0)return e[0];}
   const r=Math.random(),c=Math.min(.4,(room-3)*.06),f=Math.min(.45,(room-2)*.08);
   return r<c?'crow':r<c+f?'fox':'slime';
 }
@@ -288,20 +320,21 @@ function free(x,y,w,h){
   return true;
 }
 function drawRoomBG(){
+  const m=bio(),lk=m.lk,rk=m.rk;
   rb.drawImage(BG,0,0);
   for(const o of OB){
     if(o.t==='lake'){
-      rb.fillStyle='#2b5d8a';rb.fillRect(o.x+3,o.y,o.w-6,o.h);rb.fillRect(o.x,o.y+3,o.w,o.h-6);rb.fillRect(o.x+1,o.y+1,o.w-2,o.h-2);
-      rb.fillStyle='#3e7cb1';rb.fillRect(o.x+3,o.y+2,o.w-6,o.h-4);rb.fillRect(o.x+2,o.y+3,o.w-4,o.h-6);
-      rb.fillStyle='#9ad1f5';rb.fillRect(o.x+6,o.y+5,5,1);rb.fillRect(o.x+o.w-14,o.y+o.h-8,6,1);rb.fillRect((o.x+o.w/2)|0,(o.y+o.h/2)|0,4,1);
+      rb.fillStyle=lk[0];rb.fillRect(o.x+3,o.y,o.w-6,o.h);rb.fillRect(o.x,o.y+3,o.w,o.h-6);rb.fillRect(o.x+1,o.y+1,o.w-2,o.h-2);
+      rb.fillStyle=lk[1];rb.fillRect(o.x+3,o.y+2,o.w-6,o.h-4);rb.fillRect(o.x+2,o.y+3,o.w-4,o.h-6);
+      rb.fillStyle=lk[2];rb.fillRect(o.x+6,o.y+5,5,1);rb.fillRect(o.x+o.w-14,o.y+o.h-8,6,1);rb.fillRect((o.x+o.w/2)|0,(o.y+o.h/2)|0,4,1);
     }else{
       rb.fillStyle='rgba(0,0,0,.28)';rb.fillRect(o.x+1,o.y+o.h-1,o.w,3);
-      rb.fillStyle='#3d4652';rb.fillRect(o.x,o.y+1,o.w,o.h-1);
-      rb.fillStyle='#6b7785';rb.fillRect(o.x+1,o.y,o.w-2,o.h-3);
-      rb.fillStyle='#9aa5b1';rb.fillRect(o.x+2,o.y+1,o.w-6,2);rb.fillRect(o.x+2,o.y+1,2,o.h-7);
+      rb.fillStyle=rk[0];rb.fillRect(o.x,o.y+1,o.w,o.h-1);
+      rb.fillStyle=rk[1];rb.fillRect(o.x+1,o.y,o.w-2,o.h-3);
+      rb.fillStyle=rk[2];rb.fillRect(o.x+2,o.y+1,o.w-6,2);rb.fillRect(o.x+2,o.y+1,2,o.h-7);
     }
   }
-  for(const t of TR){rb.fillStyle='#2a3f2f';rb.fillRect(t.x,t.y,12,12);rb.fillStyle='#1d2b20';rb.fillRect(t.x,t.y+11,12,1)}
+  for(const t of TR){rb.fillStyle=m.tr;rb.fillRect(t.x,t.y,12,12);rb.fillStyle='rgba(0,0,0,.3)';rb.fillRect(t.x,t.y+11,12,1)}
 }
 // abre 1 a 3 portas; cada uma leva a um tipo de sala (chefe a cada 5)
 function openDoors(){
@@ -556,7 +589,7 @@ function update(dt){
       if(e.t<=0){
         e.st=0;e.t=e.d.cd*(.85+Math.random()*.3)/fireMul();
         const a=Math.atan2(dy,dx);
-        if(ai==='shoot')eshot(e.x,e.y,a,75);
+        if(ai==='shoot'){const n=e.d.fan||1;for(let i=0;i<n;i++)eshot(e.x,e.y,a+(i-(n-1)/2)*.3,75)}
         else if(e.n++%2)for(let i=0;i<10;i++)eshot(e.x,e.y,i*.6283+e.n*.3,55);
         else for(let i=-1;i<=1;i++)eshot(e.x,e.y,a+i*.25,85);
         sfx('caw');
@@ -815,7 +848,7 @@ function render(){
   }
   if(paused&&S==='play'){
     ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,14,W,H);
-    txt('PAUSADO',160,30,'#fff',16,'center');
+    txt('PAUSADO',160,30,'#fff',16,'center');txt(bio().n,160,48,'#9ad1f5',8,'center');
     list(PAUSE_ITEMS,62,14,10);
     txt('MAPA',160,108,'#cfe3c8',8,'center');
     ctx.save();ctx.beginPath();ctx.rect(60,120,200,52);ctx.clip();drawMap(160,145,6);ctx.restore();
@@ -845,6 +878,7 @@ function render(){
   }
 }
 function drawTitle(){
+  if(bioIdx!==0){bioIdx=0;drawBG(BIOMES[0])}
   ctx.drawImage(BG,0,0);
   put(DUCKF[((T*5)|0)%4],160,40+Math.round(Math.sin(T*3)),false,3,false);
   txt('ROUGUE PATO',160,62,'#ffd23f',20,'center');
