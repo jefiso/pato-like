@@ -27,7 +27,8 @@ let SC=1;const sp=v=>Math.round(v*SC)/SC; // arredonda para o pixel real da tela
 
 
 /* ===== SPRITES (pixel art em texto; adicione novos aqui) ===== */
-const PAL={y:'#ffd23f',o:'#ff8c1a',w:'#ffffff',k:'#1a1a2e',g:'#4cc46a',d:'#2b8a48',r:'#e8742c',h:'#e63946',e:'#4a3b52',t:'#e9c98a',c:'#f4b41a',n:'#8b5a2b',b:'#9ad1f5',s:'#c9d1d9'};
+const PAL={y:'#ffd23f',o:'#ff8c1a',w:'#ffffff',k:'#1a1a2e',g:'#4cc46a',d:'#2b8a48',r:'#e8742c',h:'#e63946',e:'#4a3b52',t:'#e9c98a',c:'#f4b41a',n:'#8b5a2b',b:'#9ad1f5',s:'#c9d1d9',
+  G:'#3f9a4a',D:'#22602c',B:'#7a3e1f',m:'#9a8e80',M:'#5e544a',l:'#c8bba8'}; // G/D cabeça verde, B peito, m/M corpo e asa, l barriga
 function spr(rows){
   const h=rows.length,w=rows[0].length,c=document.createElement('canvas');c.width=w;c.height=h;
   const x=c.getContext('2d');
@@ -36,9 +37,17 @@ function spr(rows){
   const y=wc.getContext('2d');y.drawImage(c,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#fff';y.fillRect(0,0,w,h);
   c.wh=wc;return c;
 }
-const DUCK_TOP=["....yyyy....","...yyyyyy...","...yykyyyoo.","...yyyyyyoo.","....yyyy....","..yyyyyyyy..",".yyyywwyyyy.","yyyywwwwyyy.",".yyyyyyyyy..","..yyyyyyy..."];
-const DUCK=spr(DUCK_TOP.concat(["...oo..oo..."]));
-const DUCKF=[DUCK,spr(DUCK_TOP.concat(["..oo....oo.."])),DUCK,spr(DUCK_TOP.concat(["....oo.oo..."]))]; // caminhada
+// pato-real (mallard): cabeça verde, colar branco, peito marrom, corpo e asa cinza, cara brava
+// boca: 0 fechada, 1 aberta (quack) | olho: aberto ou piscando | pose: 0 parado, 1-3 andando (asa e patas)
+function duckRows(mouth,eye,pose){
+  const e=eye==='k'?'wk':'DD';
+  const head=mouth?["....kGG"+e+"Gkook","....kDGGGk.hh.",".....kDDDkoook"]:["....kGG"+e+"Gkkk.","....kDGGGkoook",".....kDDDkkkk."];
+  const body=pose%2?["kmmkkMMMBBk...","kmmmkMMMBBBk..","kmmmmmmMBBBk..",".kmmmmmmmBlk.."]:["kmmk.kBBBBk...","kmmmkBBBBBBk..","kmmmmMMMMBBk..",".kmmMMMMMBlk.."];
+  const feet=["....oo.oo.....","...oo...oo....","....oo.oo.....",".....oooo....."][pose];
+  return ["......kkk.....",".....kGGGk....","....kGGGGGk...","....kGGGkkGk.."].concat(head,[".kk...kwwk...."],body,["..kmmmmmllk...","...kkkkkkk....",feet]);
+}
+const DUCKS=[0,1].map(m=>['k','s'].map(e=>[0,1,2,3].map(p=>spr(duckRows(m,e,p)))));
+const DUCK=DUCKS[0][0][0],DUCKF=DUCKS[0][0]; // parado e caminhada
 const SLIME=spr(["..........","...gggg...","..gggggg..",".gwkggwkg.",".gggggggg.","gggggggggg","gddddddddg",".dddddddd."]);
 const FOX=spr(["..r....r..",".rrr..rrr.",".rrrrrrrr.",".rkrrrrkr.",".rrrwwrrr.","..rrwwrr..","...rrrr...","...r..r..."]);
 const CROW=spr(["....kkk...","...kkwko..","...kkkkoo.","kk.kkkk...","kkkkeekk..",".kkeeeekk.","..kkkkkk..","...o..o..."]);
@@ -274,7 +283,7 @@ function pushOut(o,r){
 
 /* ===== RUN E SALAS ===== */
 function newRun(){
-  P={x:MIDX,y:MIDY,hp:5,max:5,spd:75,dmg:1,rate:.35,cd:0,multi:1,pierce:0,inv:0,face:1,bob:0,mv:false,qcd:0,qmax:6,qr:38,coins:0,swim:false,shopAt:-1,w:'crumb'};
+  P={x:MIDX,y:MIDY,hp:5,max:5,spd:75,dmg:1,rate:.35,cd:0,multi:1,pierce:0,inv:0,face:1,bob:0,mv:false,qcd:0,qmax:6,qr:38,coins:0,swim:false,shopAt:-1,w:'crumb',qa:0,ha:0,sa:0};
   for(const u of PERM)for(let i=0;i<(SAVE.perm[u.id]||0);i++)u.f(P);
   room=0;kills=0;bossKills=0;PT.length=0;bioIdx=-1;MAP=[];sinceShop=0;sinceTreasure=0;
   enterRoom('fight',0,0,null);
@@ -479,7 +488,7 @@ function doAtk(e,dt){
 // ataque especial: onda em área que fere, empurra e apaga projéteis
 function quack(){
   if(S!=='play'||paused||P.qcd>0)return;
-  P.qcd=P.qmax;QR.t=.3;QR.x=P.x;QR.y=P.y;QR.r=P.qr;shake=Math.max(shake,3);sfx('quack');
+  P.qcd=P.qmax;P.qa=.3;QR.t=.3;QR.x=P.x;QR.y=P.y;QR.r=P.qr;shake=Math.max(shake,3);sfx('quack');
   if(P.swim)splash(P.x,P.y+3,14);
   for(let j=E.length-1;j>=0;j--){
     const e=E[j];if(e.sp>0)continue;
@@ -496,7 +505,7 @@ function feathers(x,y,n){for(let i=0;i<n;i++)part(x+(Math.random()-.5)*8,y-2,(Ma
 function splash(x,y,n){for(let i=0;i<n;i++)part(x+(Math.random()-.5)*8,y,(Math.random()-.5)*40,-25-Math.random()*25,.35+Math.random()*.15,Math.random()<.5?'#9ad1f5':'#ffffff',160,1,1)}
 function hurt(){
   if(P.inv>0||S!=='play')return;
-  P.hp--;P.inv=1;shake=6;feathers(P.x,P.y,8);
+  P.hp--;P.inv=1;P.ha=.25;shake=6;feathers(P.x,P.y,8);
   if(P.hp<=0)die();else sfx('hurt');
 }
 function die(){
@@ -636,6 +645,7 @@ function update(dt){
   if(P.swim&&P.mv&&(waterT-=dt)<=0){waterT=.1;splash(P.x,P.y+4,2)}
   if(P.inv>0)P.inv-=dt;
   if(P.qcd>0)P.qcd-=dt;
+  if(P.qa>0)P.qa-=dt;if(P.ha>0)P.ha-=dt;if(P.sa>0)P.sa-=dt;
   if(QR.t>0)QR.t-=dt;
 
   // mira automática no inimigo mais próximo
@@ -647,7 +657,7 @@ function update(dt){
       const a=Math.atan2(tg.y-P.y,tg.x-P.x),w=WEAPONS[P.w],n=P.multi+(w.fan||0),st=w.fan?.14:.2;
       P.face=tg.x<P.x?-1:1;P.cd=P.rate*w.rate;
       for(let i=0;i<n;i++)shot(P.x,P.y,a+(i-(n-1)/2)*st,w,P.dmg*w.dmg,false);
-      sfx('shoot');
+      sfx('shoot');P.sa=.06;
     }
   }
   if(mx)P.face=mx<0?-1:1;
@@ -805,11 +815,20 @@ function txt(s,x,y,col,size,al){
 function shadow(x,y,w){ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(sp(x-w/2),sp(y),w,2)}
 function list(items,y0,st,size){for(let i=0;i<items.length;i++){const on=i===sel;txt(on?'> '+items[i]+' <':items[i],160,y0+i*st,on?'#ffd23f':'#fff',size,'center')}}
 function drawDuck(x,y,fl,sw){
-  // nadando: só a metade de cima aparece, com uma marola embaixo
-  const s=P.mv?DUCKF[((P.bob/3)|0)%4]:DUCK,h=sw?8:11,x0=sp(x-6),y0=sp(y-5.5)+(sw?2:0);
-  if(fl){ctx.save();ctx.translate(x0+12,y0);ctx.scale(-1,1);ctx.drawImage(s,0,0,12,h,0,0,12,h);ctx.restore()}
-  else ctx.drawImage(s,0,0,12,h,x0,y0,12,h);
-  if(sw){const w=((roomT*6)|0)%2;ctx.fillStyle='#9ad1f5';ctx.fillRect(x0-1+w,y0+h,14-2*w,1)}
+  // animações: anda (asa e patas), respira parado, pisca, abre o bico no quack, recua ao atirar, treme ao levar dano
+  const pose=P.mv?((P.bob/3)|0)%4:0,blink=P.ha>0||(T%3.2)<.13?1:0,s=DUCKS[P.qa>0?1:0][blink][pose];
+  if(!P.mv&&!sw)y+=Math.sin(T*3)*.5;
+  if(P.sa>0)x-=P.face; // recuo do tiro
+  if(P.ha>0)x+=((T*40)|0)%2?1:-1;
+  const h=sw?11:15,x0=sp(x-7),y0=sp(y-9)+(sw?3:0);
+  if(fl){ctx.save();ctx.translate(x0+14,y0);ctx.scale(-1,1);ctx.drawImage(s,0,0,14,h,0,0,14,h);ctx.restore()}
+  else ctx.drawImage(s,0,0,14,h,x0,y0,14,h);
+  if(sw){const w=((roomT*6)|0)%2;ctx.fillStyle='#9ad1f5';ctx.fillRect(x0+w,y0+h,13-2*w,1)}
+}
+// derrota: o pato pula e cai de barriga para cima
+function drawDeadDuck(){
+  const k=Math.min(1,deadT/.5),y=P.y-Math.sin(k*3.1416)*10,x0=sp(P.x-7),y0=sp(y-9);
+  ctx.save();ctx.translate(x0,y0+15);ctx.scale(1,-1);ctx.drawImage(DUCKS[0][1][0],0,0);ctx.restore();
 }
 function drawMap(mx,my,cs){
   for(const m of MAP){ctx.fillStyle=MAPCOL[m.type];ctx.fillRect(sp(mx+(m.gx-CUR.gx)*(cs+2)-cs/2),sp(my+(m.gy-CUR.gy)*(cs+2)-cs/2),cs,cs)}
@@ -877,6 +896,7 @@ function render(){
     if(!P.swim)shadow(P.x,P.y+5,9);
     drawDuck(P.x,P.y+(P.mv&&!P.swim?sp(Math.sin(P.bob)):0),P.face<0,P.swim);
   }
+  if(S==='dead')drawDeadDuck();
   for(const b of B){
     const w=b.w,x=sp(b.x),y=sp(b.y);
     if(w.bs)put(w.bs,x,y,((b.t*12)|0)%2===1&&w.back,1,false); // o pão gira
