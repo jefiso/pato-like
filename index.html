@@ -425,7 +425,7 @@ cv.addEventListener('pointerdown',e=>{
     joy.on=true;joy.id=e.pointerId;joy.ox=x;joy.oy=y;joy.x=joy.y=0;cv.setPointerCapture(e.pointerId);
   }
   else if(S==='upgrade'){choices.forEach((c,k)=>{const bx=14+k*100;if(x>=bx&&x<=bx+92&&y>=48&&y<=132)choose(k)})}
-  else if(S==='title'){i=hit(y,92,14,3);if(i>=0){sel=i;press('ok')}}
+  else if(S==='title'){i=hit(y,100,14,3);if(i>=0){sel=i;press('ok')}}
   else if(S==='nest'){i=hit(y,32,22,PERM.length+1);if(i>=0){sel=i;press('ok')}}
   else if(S==='options'){if(showCtl){press('ok');return}i=hit(y,44,18,5);if(i>=0){sel=i;press(i<2?(x<165?'left':'right'):'ok')}}
   else if(S==='dead'){i=hit(y,136,13,2);if(i>=0&&deadT>.6){sel=i;press('ok')}}
@@ -782,9 +782,10 @@ function drawTitle(){
   ctx.drawImage(BG,0,0);
   put(DUCKF[((T*5)|0)%4],160,40+Math.round(Math.sin(T*3)),false,3,false);
   txt('ROUGUE PATO',160,62,'#ffd23f',20,'center');
-  list(TITLE_ITEMS,92,14,10);
-  txt('WASD/setas · Espaço: quack · P: pausa',160,140,'#cfe3c8',8,'center');
-  txt('Recorde: sala '+best+'   Penas: '+SAVE.pen,160,154,'#e9c98a',8,'center');
+  txt('Roubaram o pão do Quackson! Vá recuperar!',160,85,'#fff',8,'center');
+  list(TITLE_ITEMS,100,14,10);
+  txt('WASD/setas · Espaço: quack · P: pausa',160,146,'#cfe3c8',8,'center');
+  txt('Recorde: sala '+best+'   Penas: '+SAVE.pen,160,160,'#e9c98a',8,'center');
 }
 function drawNest(){
   ctx.drawImage(BG,0,0);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,W,H);
