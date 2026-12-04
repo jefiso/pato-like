@@ -26,7 +26,7 @@ const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 
 
 /* ===== SPRITES (pixel art em texto; adicione novos aqui) ===== */
-const PAL={y:'#ffd23f',o:'#ff8c1a',w:'#ffffff',k:'#1a1a2e',g:'#4cc46a',d:'#2b8a48',r:'#e8742c',h:'#e63946',e:'#4a3b52',t:'#e9c98a',c:'#f4b41a',n:'#8b5a2b'};
+const PAL={y:'#ffd23f',o:'#ff8c1a',w:'#ffffff',k:'#1a1a2e',g:'#4cc46a',d:'#2b8a48',r:'#e8742c',h:'#e63946',e:'#4a3b52',t:'#e9c98a',c:'#f4b41a',n:'#8b5a2b',b:'#9ad1f5',s:'#c9d1d9'};
 function spr(rows){
   const h=rows.length,w=rows[0].length,c=document.createElement('canvas');c.width=w;c.height=h;
   const x=c.getContext('2d');
@@ -48,6 +48,15 @@ const STAR=spr(["...y...","..yyy..","yyyyyyy",".yyyyy.","..yyy..",".yy.yy.","yy.
 const CHEST=spr(["..nnnnnn..",".nttttttn.","nnnnnnnnnn","ntttyytttn","ntttyytttn","nttttttttn","nnnnnnnnnn"]);
 const CHESTO=spr([".nnnnnnnn.","nkkcyckkkn","nnnnnnnnnn","nttttttttn","nttttttttn","nttttttttn","nnnnnnnnnn"]);
 const SKULL=spr([".wwwww.","wwwwwww","wkwwwkw","wwwwwww",".wkwkw.",".wwwww."]);
+// armas: ícone (loja, cartas e HUD) e projétil
+const I_CRUMB=spr(["...tt..","..tttt.",".tttnt.","tttttt.",".ttnt..","..tt..."]);
+const I_EGG=spr(["..ww..",".wwww.","wwwwws","wwwwws",".wwss.","..ss.."]);
+const I_FEATHER=spr(["......w","....wws","...wws.","..wws..",".wws...",".ss....","s......"]);
+const I_BREAD=spr([".nnnnn.","nttnttn","ntttttn","nnnnnnn"]);
+const I_BUBBLE=spr([".bbbb.","bww..b","bw...b","b....b","b....b",".bbbb."]);
+const I_POP=spr(["..w.w..",".wwwww.","wwwywww",".wwwww.","..yyy..",".yyyyy."]);
+const B_EGG=spr([".ww.","wwww","wwws",".ss."]);
+const B_POP=spr([".w.","wyw",".w."]);
 
 /* ===== FUNDO (pré-renderizado; RBG = fundo + obstáculos da sala atual) ===== */
 const BG=document.createElement('canvas');BG.width=W;BG.height=H;
@@ -91,7 +100,8 @@ const SFX={
   buy:{t:'triangle',f:660,e:1320,d:.25,v:.08},
   no:{t:'square',f:140,e:110,d:.15,v:.05},
   door:{t:'triangle',f:300,e:600,d:.18,v:.06},
-  menu:{t:'square',f:500,e:520,d:.04,v:.03}
+  menu:{t:'square',f:500,e:520,d:.04,v:.03},
+  boom:{t:'sawtooth',f:180,e:40,d:.25,v:.07}
 };
 function sfx(n){
   if(muted||!AC)return;
@@ -157,6 +167,24 @@ const UPS=[
   {n:'Banho quente',d:'Cura 2|corações',f:p=>p.hp=Math.min(p.max,p.hp+2)},
   {n:'Grasnado alto',d:'Quack maior|e mais rápido',f:p=>{p.qr*=1.2;p.qmax=Math.max(2.5,p.qmax*.85)},ok:p=>p.qr<70}
 ];
+// armas: rate/dmg multiplicam a cadência e o dano do pato | spd: velocidade | life: duração (s)
+// boom: explode (raio) | fan: penas extras em leque | back: volta como bumerangue
+// pierce: atravessa a mais | slow: deixa o inimigo lento (s) | split: estoura em pedaços
+// aparecem nos baús (sempre uma carta) e às vezes na loja; pegar uma troca a arma atual
+const WEAPONS={
+  crumb:{n:'Migalha',d:'Tiro padrão|equilibrado',spr:I_CRUMB,rate:1,spd:190,life:1.1,dmg:1},
+  egg:{n:'Ovo bomba',d:'Lento, mas|explode em área',spr:I_EGG,bs:B_EGG,rate:1.7,spd:140,life:.8,dmg:1,boom:20},
+  feather:{n:'Pena afiada',d:'Leque de penas|rápidas e fracas',spr:I_FEATHER,rate:.8,spd:250,life:.55,dmg:.6,fan:2},
+  bread:{n:'Pão duro',d:'Vai e volta|atravessando tudo',spr:I_BREAD,bs:I_BREAD,rate:1.6,spd:170,life:1.2,dmg:1.4,back:1},
+  bubble:{n:'Bolha do lago',d:'Atravessa e|deixa lento',spr:I_BUBBLE,rate:1.3,spd:95,life:1.8,dmg:.8,pierce:2,slow:1.5},
+  popcorn:{n:'Pipoca',d:'Estoura em 3|ao acertar',spr:I_POP,bs:B_POP,rate:1.1,spd:180,life:1,dmg:.8,split:3}
+};
+for(const id in WEAPONS)WEAPONS[id].id=id;
+// carta de arma (mesmo formato de UPS): sorteia uma arma diferente da atual
+function weaponOffer(){
+  const ids=Object.keys(WEAPONS).filter(id=>id!=='crumb'&&id!==P.w),w=WEAPONS[ids[(Math.random()*ids.length)|0]];
+  return{n:w.n,d:w.d,wp:w,f:p=>{p.w=w.id;bannerTxt='NOVA ARMA';bannerSub=w.n;bannerCol='#9ad1f5';banner=1.4}};
+}
 const HEAL={n:'Curativo',d:'Cura 1 coração',f:p=>p.hp=Math.min(p.max,p.hp+1),heal:1};
 // upgrades permanentes do Ninho: custo = c x (nível + 1), pago em penas
 const PERM=[
@@ -202,7 +230,7 @@ function pushOut(o,r){
 
 /* ===== RUN E SALAS ===== */
 function newRun(){
-  P={x:MIDX,y:MIDY,hp:5,max:5,spd:75,dmg:1,rate:.35,cd:0,multi:1,pierce:0,inv:0,face:1,bob:0,mv:false,qcd:0,qmax:6,qr:38,coins:0,swim:false,shopAt:-1};
+  P={x:MIDX,y:MIDY,hp:5,max:5,spd:75,dmg:1,rate:.35,cd:0,multi:1,pierce:0,inv:0,face:1,bob:0,mv:false,qcd:0,qmax:6,qr:38,coins:0,swim:false,shopAt:-1,w:'crumb'};
   for(const u of PERM)for(let i=0;i<(SAVE.perm[u.id]||0);i++)u.f(P);
   room=0;kills=0;bossKills=0;PT.length=0;MAP=[];sinceShop=0;sinceTreasure=0;
   enterRoom('fight',0,0,null);
@@ -292,8 +320,9 @@ function openDoors(){
   }
 }
 function makeShop(){
-  const ups=pick3().slice(0,2),items=[HEAL].concat(ups);
-  SH=items.map((u,i)=>({u,x:MIDX-56+i*56,y:MIDY-4,price:u.heal?3:Math.min(20,6+room),sold:false}));
+  const ups=pick3().slice(0,2);if(Math.random()<.5)ups[1]=weaponOffer();
+  const items=[HEAL].concat(ups);
+  SH=items.map((u,i)=>({u,x:MIDX-56+i*56,y:MIDY-4,price:u.heal?3:u.wp?Math.min(24,10+room):Math.min(20,6+room),sold:false}));
 }
 function spawn(type,sx,sy){
   const d=ENEMIES[type],near=sx!==undefined;let x=0,y=0,ok=false;
@@ -305,10 +334,22 @@ function spawn(type,sx,sy){
   if(!ok&&near)return;
   const hp=Math.max(1,Math.round(d.hp*hpMul()*(d.boss?1.2:1)));
   E.push({d,x,y,hp,mhp:hp,r:d.r,sp:.7+Math.random()*.7,fl:0,spd:d.speed*spdMul(),face:1,
-    t:(d.cd||0)*(.5+Math.random()*.5),st:0,n:0,side:Math.random()<.5?-1:1,dx:0,dy:0,tr:-1});
+    t:(d.cd||0)*(.5+Math.random()*.5),st:0,n:0,side:Math.random()<.5?-1:1,dx:0,dy:0,tr:-1,slow:0});
 }
 // projétil inimigo (lento, dá para desviar)
 function eshot(x,y,a,s){if(EB.length<120)EB.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:4})}
+// tiro do pato: w = arma, dm = dano, child = pedaço de pipoca, hit = inimigo já atingido
+function shot(x,y,a,w,dm,child,hit){
+  if(B.length>=150)return;
+  const sp=child?150:w.spd;
+  B.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:child?.35:w.life,t:0,p:child?0:P.pierce+(w.pierce||0),h:hit?[hit]:[],
+    w,dm,child,r:w.slow?4:2,ret:0,done:0});
+}
+// explosão do ovo: fere todos no raio
+function boom(x,y,r,dm){
+  sfx('boom');shake=Math.max(shake,2);burst(x,y,'#ffd23f',8);burst(x,y,'#ffffff',6);
+  for(let j=E.length-1;j>=0;j--){const e=E[j];if(e.sp<=0&&Math.hypot(e.x-x,e.y-y)<r+e.r)dmgEnemy(j,dm)}
+}
 // itens no chão: moedas e corações
 function drop(x,y,t){
   if(DR.length>=60)return;
@@ -492,8 +533,9 @@ function update(dt){
     let tg=null,bd=1e9;
     for(const e of E){if(e.sp>0)continue;const d=(e.x-P.x)**2+(e.y-P.y)**2;if(d<bd){bd=d;tg=e}}
     if(tg){
-      const a=Math.atan2(tg.y-P.y,tg.x-P.x);P.face=tg.x<P.x?-1:1;P.cd=P.rate;
-      for(let i=0;i<P.multi;i++){const q=a+(i-(P.multi-1)/2)*.2;B.push({x:P.x,y:P.y,vx:Math.cos(q)*190,vy:Math.sin(q)*190,l:1.1,p:P.pierce,h:[]})}
+      const a=Math.atan2(tg.y-P.y,tg.x-P.x),w=WEAPONS[P.w],n=P.multi+(w.fan||0),st=w.fan?.14:.2;
+      P.face=tg.x<P.x?-1:1;P.cd=P.rate*w.rate;
+      for(let i=0;i<n;i++)shot(P.x,P.y,a+(i-(n-1)/2)*st,w,P.dmg*w.dmg,false);
       sfx('shoot');
     }
   }
@@ -530,6 +572,7 @@ function update(dt){
       if(e.t<=0){e.t=e.d.cd;if(E.length<16){spawn('slime',e.x,e.y);spawn('slime',e.x,e.y)}}
     }
     if(!e.d.fly&&inLake(e.x,e.y))s*=.5;
+    if(e.slow>0){e.slow-=dt;s*=.5}
     const tx=e.x+vx*s*dt,ty=e.y+vy*s*dt,nx=clampX(tx,e.r),ny=clampY(ty,e.r);
     if(ai&&(nx!==tx||ny!==ty))e.side=-e.side; // bateu na parede: inverte o lado
     e.x=nx;e.y=ny;if(!e.d.fly)pushOut(e,e.r);
@@ -546,18 +589,33 @@ function update(dt){
     if(b.l<=0){EB[i]=EB[EB.length-1];EB.pop()}
   }
 
-  // migalhas do pato
+  // tiros do pato (cada arma tem um comportamento)
   for(let i=B.length-1;i>=0;i--){
-    const b=B[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;
-    if(b.x<MINX||b.x>MAXX||b.y<MINY||b.y>MAXY)b.l=0;
+    const b=B[i],w=b.w;b.t+=dt;
+    if(w.back&&b.ret){ // pão volta para o pato
+      const dx=P.x-b.x,dy=P.y-b.y,d=Math.hypot(dx,dy)||1;
+      b.vx=dx/d*w.spd*1.2;b.vy=dy/d*w.spd*1.2;if(d<6||b.t>4)b.l=0;
+    }
+    b.x+=b.vx*dt;b.y+=b.vy*dt;if(!w.back)b.l-=dt;
+    const out=b.x<MINX||b.x>MAXX||b.y<MINY||b.y>MAXY;
+    if(w.back){if(!b.ret&&(out||b.t>w.life*.5)){b.ret=1;b.h.length=0}}
+    else if(out)b.l=0;
     else if(inRock(b.x,b.y,0)){b.l=0;burst(b.x,b.y,'#9aa5b1',2)}
     if(b.l>0)for(let j=E.length-1;j>=0;j--){
       const e=E[j];
-      if(e.sp>0||b.h.includes(e)||Math.hypot(e.x-b.x,e.y-b.y)>e.r+2)continue;
-      b.h.push(e);dmgEnemy(j,P.dmg);
-      if(b.p--<=0){b.l=0;break}
+      if(e.sp>0||b.h.includes(e)||Math.hypot(e.x-b.x,e.y-b.y)>e.r+b.r)continue;
+      b.h.push(e);
+      if(w.slow)e.slow=w.slow;
+      if(w.split&&!b.child){const a=Math.atan2(b.vy,b.vx);for(let k=0;k<w.split;k++)shot(b.x,b.y,a+(k-1)*.9+(Math.random()-.5)*.3,w,b.dm*.6,true,e)}
+      const x=b.x,y=b.y;
+      if(w.boom){b.l=0;b.done=1;boom(x,y,w.boom,b.dm);break}
+      dmgEnemy(j,b.dm);
+      if(!w.back&&b.p--<=0){b.l=0;break}
     }
-    if(b.l<=0){B[i]=B[B.length-1];B.pop()}
+    if(b.l<=0){
+      if(w.boom&&!b.done)boom(b.x,b.y,w.boom,b.dm); // ovo também explode ao cair
+      B[i]=B[B.length-1];B.pop();
+    }
   }
 
   // espinhos: escondidos 1,6 s, avisam 0,5 s, ficam para fora 0,5 s (ferem o pato e inimigos)
@@ -604,7 +662,7 @@ function update(dt){
   if(chest&&!chest.open&&Math.hypot(P.x-chest.x,P.y-chest.y)<14){
     chest.open=true;sfx('buy');burst(chest.x,chest.y,'#ffd23f',14);
     for(let i=0;i<5+((room/2)|0);i++)drop(chest.x,chest.y,'coin');
-    choices=pick3();S='upgrade';sel=0;return;
+    choices=pick3().slice(0,2);choices.push(weaponOffer());S='upgrade';sel=0;return;
   }
 
   // portas abertas
@@ -683,7 +741,7 @@ function render(){
   for(const s of SH){
     ctx.fillStyle='#1b263b';ctx.fillRect(s.x-8,s.y+5,16,5);ctx.fillStyle='#415a77';ctx.fillRect(s.x-8,s.y+5,16,1);
     if(s.sold)continue;
-    put(s.u.heal?HEART:STAR,s.x,s.y+Math.sin(T*3+s.x),false,1,false);
+    put(s.u.heal?HEART:s.u.wp?s.u.wp.spr:STAR,s.x,s.y+Math.sin(T*3+s.x),false,1,false);
     ctx.drawImage(COIN,s.x-8,s.y+13);txt(''+s.price,s.x-1,s.y+12,P.coins>=s.price?'#ffd23f':'#e63946',8);
   }
   if(chest)put(chest.open?CHESTO:CHEST,chest.x,chest.y,false,2,false);
@@ -700,8 +758,13 @@ function render(){
     if(!P.swim)shadow(P.x,P.y+5,9);
     drawDuck(P.x,P.y+(P.mv&&!P.swim?Math.round(Math.sin(P.bob)):0),P.face<0,P.swim);
   }
-  ctx.fillStyle='#e9c98a';
-  for(const b of B)ctx.fillRect(Math.round(b.x)-1,Math.round(b.y)-1,3,3);
+  for(const b of B){
+    const w=b.w,x=Math.round(b.x),y=Math.round(b.y);
+    if(w.bs)put(w.bs,x,y,((b.t*12)|0)%2===1&&w.back,1,false); // o pão gira
+    else if(w.slow){ctx.strokeStyle='#9ad1f5';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,3.5,0,6.283);ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(x-2,y-2,1,1)}
+    else if(w.fan){const v=Math.hypot(b.vx,b.vy)||1;ctx.fillStyle='#c9d1d9';ctx.fillRect(Math.round(b.x-b.vx/v*3),Math.round(b.y-b.vy/v*3),1,1);ctx.fillStyle='#fff';ctx.fillRect(x-1,y-1,2,2)}
+    else{ctx.fillStyle='#e9c98a';ctx.fillRect(x-1,y-1,3,3)}
+  }
   ctx.fillStyle='#1a1a2e';
   for(const b of EB)ctx.fillRect(Math.round(b.x)-2,Math.round(b.y)-2,4,4);
   ctx.fillStyle='#e63946';
@@ -736,6 +799,8 @@ function render(){
     ctx.globalAlpha=1;
     if(P.qcd<=0){ctx.strokeStyle='#ffd23f';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(QB.x,QB.y,QB.r,0,6.283);ctx.stroke()}
     put(DUCK,QB.x,QB.y,false,1,false);
+    ctx.globalAlpha=.55;ctx.fillStyle='#0b1220';ctx.fillRect(QB.x-30,QB.y-1,13,11);ctx.globalAlpha=1;
+    put(WEAPONS[P.w].spr,QB.x-23,QB.y+5,false,1,false); // arma atual
     // informações da loja
     if(CUR.type==='shop'){
       let nb=null,nd=26;for(const s of SH){const d=Math.hypot(P.x-s.x,P.y-s.y);if(!s.sold&&d<nd){nd=d;nb=s}}
@@ -763,6 +828,7 @@ function render(){
       if(i===sel){ctx.fillStyle='#ffd23f';ctx.fillRect(x-2,46,96,88)}
       ctx.fillStyle='#1b263b';ctx.fillRect(x,48,92,84);ctx.fillStyle='#415a77';ctx.fillRect(x,48,92,2);ctx.fillRect(x,130,92,2);
       txt('['+(i+1)+']',x+46,56,'#e9c98a',8,'center');
+      if(c.wp){put(c.wp.spr,x+46,68,false,2,false);txt('ARMA',x+80,52,'#9ad1f5',8,'right')}
       txt(c.n,x+46,76,'#fff',9,'center');
       c.d.split('|').forEach((l,j)=>txt(l,x+46,96+j*12,'#cfe3c8',9,'center'));
     });
