@@ -59,18 +59,18 @@ const DUCKS=[0,1].map(m=>['k','s'].map(e=>[0,1,2,3].map(p=>spr(duckRows(m,e,p)))
 const DUCK=DUCKS[0][0][0],DUCKF=DUCKS[0][0]; // parado e caminhada
 // inimigos: dois quadros (andar/bater asas) com contorno escuro, no mesmo estilo do pato
 const SLIME=[sprO(["..........","...gggg...","..gggggg..",".gwkggwkg.",".gggggggg.","gggggggggg","gddddddddg",".dddddddd."]),sprO(["..........","..........","..gggggg..",".gggggggg.","ggwkggwkgg","gggggggggg","gddddddddg","dddddddddd"])];
-const FOX=[sprO(["..r....r..",".rrr..rrr.",".rrrrrrrr.",".rkrrrrkr.",".rrrwwrrr.","..rrwwrr..","...rrrr...","...r..r..."]),sprO(["..r....r..",".rrr..rrr.",".rrrrrrrr.",".rkrrrrkr.",".rrrwwrrr.","..rrwwrr..","...rrrr...","..r....r.."])];
-const CROW=[sprO(["....kkk...","...kkwko..","...kkkkoo.","kk.kkkk...","kkkkeekk..",".kkeeeekk.","..kkkkkk..","...o..o..."]),sprO(["k...kkk...","kk.kkwko..",".kkkkkkoo.","..kkkkk...","..kkeekk..",".kkeeeekk.","..kkkkkk..","...o..o..."])];
-const BOAR=[sprO(["...nnnn...","..nnnnnnn.",".nnnnnnnnn","wknnnnnnnn","nnnnnnnnnn",".wnnnnnnn.","..n.n.n.n."]),sprO(["...nnnn...","..nnnnnnn.",".nnnnnnnnn","wknnnnnnnn","nnnnnnnnnn",".wnnnnnnn.",".n.n.n.n.."])];
+const FOX=[sprO(["...........r.r.","..........rrrr.","w........rrkrrk","rw.......rrrrr.",".rr.rrrrrrrww..","..rrrrrrrrrww..","...rrrrrrrrr...","...k.k...k.k...","..k...k.k...k.."]),sprO(["...........r.r.","..........rrrr.",".w.......rrkrrk","rrw......rrrrr.","..r.rrrrrrrww..","..rrrrrrrrrww..","...rrrrrrrrr...","....kk...kk....","....kk...kk...."])];
+const CROW=[sprO([".........kk..","........kwkMM","........kkkk.","..kk...kkkk..","kkeekkkkkk...",".kkeeekkkk...","...kkkkkk....",".....o..o...."]),sprO([".........kk..","e.......kwkMM","ek......kkkk.",".ek...kkkkk..","..kkkkkkkk...","...kkeekkk...","...kkkkkk....",".....o..o...."])];
+const BOAR=[sprO(["....MMMM.......","..MMnnnnMM.....",".nnnnnnnnnnnn..","nnnnnnnnnnnkn..","nnnnnnnnnnnnntt",".nnnnnnnnnnnwt.","..nnnnnnnnnn...","..kk.kk..kk.kk."]),sprO(["....MMMM.......","..MMnnnnMM.....",".nnnnnnnnnnnn..","nnnnnnnnnnnkn..","nnnnnnnnnnnnntt",".nnnnnnnnnnnwt.","..nnnnnnnnnn...","...kk.kk.kk.kk."])];
 const SHROOM=[sprO(["..hhhhhh..",".hhwhhwhh.","hhhhhhhhhh","hwhhhhhhwh","..tttttt..","..tkttkt..","..tttttt..","...tttt..."]),sprO(["..........","..hhhhhh..",".hhwhhwhh.","hhhhhhhhhh","hwhhhhhhwh","..tkttkt..","..tttttt..","..tttttt.."])];
-const FROG=[sprO([".gg....gg.","gwkg..gkwg","gggggggggg",".gggggggg.","gddddddddg",".dd....dd.","dd......dd"]),sprO([".gg....gg.","gwkggggkwg","gggggggggg",".gggggggg.",".dddddddd.","..d....d..","..d....d.."])];
-const MOSQ=[sprO(["..b...b...","...b.b....","....kk....","..kkkkkkh.","...kkk....","..k...k..."]),sprO(["..........","..........","....kk....","..kkkkkkh.",".b.kkk.b..","b.k...k.b."])];
-const RAT=[sprO(["..ss......",".sksss....","ssssssss..",".sssssss.h","..s..s.hh."]),sprO(["..ss......",".sksss....","ssssssss..",".sssssss.h",".s..s..hh."])];
-const PIGEON=[sprO(["....sss...","...sskso..","...ssss...","ss.ssss...","sssseess..",".sseeeess.","..ssssss..","...o..o..."]),sprO(["....sss...","...sskso..","s..ssss...","ss.ssss...","sssseess..",".sseeeess.","..ssssss..","..o....o.."])];
-const SWAN=[sprO(["......kk....",".....kkwh...",".....kkkhh..","......kk....","......kk....",".kk...kk....","kkkkkkkkk...","kkekkkkkkkk.",".kkeeekkkkk.","..kkkkkkkk..","....o..o...."]),sprO(["......kk....",".....kkwh...",".....kkkhh..","k.....kk....","kk....kk....","kkk...kk....",".kkkkkkkk...","kkekkkkkkkk.",".kkeeekkkkk.","..kkkkkkkk..","...o....o..."])];
-const BEAR=[sprO(["..nn....nn..",".nnnnnnnnnn.",".nnnnnnnnnn.","nnnknnnnknnn","nnnnnttnnnnn",".nnnnkknnnn.","nnnnnnnnnnnn","nnnnnnnnnnnn",".nn.nnnn.nn.",".nn......nn."]),sprO(["..nn....nn..",".nnnnnnnnnn.",".nnnnnnnnnn.","nnnknnnnknnn","nnnnnttnnnnn",".nnnnkknnnn.","nnnnnnnnnnnn","nnnnnnnnnnnn","nn..nnnn..nn","nn........nn"])];
-const GATOR=[sprO(["..gg........",".gkggggggg..","gggggggggggg","wgwgwgwgdddd","gggggggggggd",".dd.dd.dd.dd"]),sprO(["..gg........",".gkgggggggg.","ggggggg.....","wgwgwg..dddd","gggggggggggd","dd.dd.dd.dd."])];
-const CAT=[sprO([".s.....s....",".ss...ss....",".sssssss....","kkwkkkwkk...",".sssosss..tt","..sssss..ttt",".sssssss.ttn",".sssssssss..","..s.s.s.s..."]),sprO([".s.....s....",".ss...ss....",".sssssss....","kkwkkkwkk...",".sssosss.tt.","..sssss.ttt.",".sssssss.ttn",".sssssssss..",".s.s.s.s...."])];
+const FROG=[sprO([".........gg..","........gwkg.",".......gggggg","...ggggggghhg","..gggggggggg.",".gddgdddddgd.","gddgg..gdd...","dd......dd..."]),sprO([".........gg..","........gwkg.","...gggggggggg","..gggggggghhg",".gddddddddgg.","ddd.....dd...","dd.......dd..","............."])];
+const MOSQ=[sprO(["..bb..bb...","...bbbb....","....kkk....","..kkkkkkkhh","...kekk....","..k.k.k....",".k..k..k..."]),sprO(["...........","...........","..bbkkkbb..","bbbkkkkkkhh","...kekk....","..k.k.k....","..k.k.k...."])];
+const RAT=[sprO(["..........ss..",".........shss.",".....ssssssksh","...ssssssssss.","hh.sssssssss..","..h.s.s..s.s.."]),sprO(["..........ss..",".........shss.",".....ssssssksh","...ssssssssss.",".hhsssssssss..","...s.s.ss.s..."])];
+const PIGEON=[sprO(["........sss.",".......sskMM",".......sGs..","..sssssseGs.","MMsssssssss.",".MMssssssss.","...sssssss..",".....o..o..."]),sprO([".......sss..","......sskMM.","M.....sGs...","MM.ssseGss..",".MMsssssss..","..sssssss...","...sssssss..","....o...o..."])];
+const SWAN=[sprO(["..............kkk.......",".............kkkkk......",".............kkwkhh.....","..............kkkhhh....","...............kk.......","..............kk........",".............kk.........",".k...........kk.........","kkk.........kkk.........","kekk.......kkkk.........","keekk...kkkkkkkk........",".keekkkkkkkkkkkkkk......",".kkeeeekkkkkkkkkkkk.....","..kkeeeeekkkkkkkkkk.....","...kkkkkkkkkkkkkkk......",".....kkkkkkkkkkk........",".........oo..oo.........","........oo..oo.........."]),sprO(["..............kkk.......",".............kkkkk......",".............kkwkhh.....","..............kkkhhh....","k..............kk.......","kk............kk........","ekk..........kk.........","eekk.........kk.........",".eekk.......kkk.........","..eekk.....kkkk.........","...ekkk.kkkkkkkk........","....kkkkkkkkkkkkkk......","..kkkkkkkkkkkkkkkkk.....","..kkkkkkkkkkkkkkkkk.....","...kkkkkkkkkkkkkkk......",".....kkkkkkkkkkk........","..........oo..oo........",".........oo..oo........."])];
+const BEAR=[sprO(["...............nn..nn...","..............nnnnnnnn..","....nnnnnnnn.nnnnnnnnnn.","..nnnnnnnnnnnnnnnknnnnn.",".nnnnnnnnnnnnnnnnnnnttt.","nnnnnnnnnnnnnnnnnnnttttk","nnnnnnnnnnnnnnnnnnnnttt.","nnnnnnnnnnnnnnnnnnnnn...","nnnnnnnnnnnnnnnnnnnn....","nnnnnnnnnnnnnnnnnnnn....",".nnnnnnnnnnnnnnnnnnn....",".nnnn..nnnn..nnnn.nnn...",".nnn...nnn...nnn..nnn...",".kkk...kkk...kkk..kkk..."]),sprO(["...............nn..nn...","..............nnnnnnnn..","....nnnnnnnn.nnnnnnnnnn.","..nnnnnnnnnnnnnnnknnnnn.",".nnnnnnnnnnnnnnnnnnnttt.","nnnnnnnnnnnnnnnnnnnttttk","nnnnnnnnnnnnnnnnnnnnttt.","nnnnnnnnnnnnnnnnnnnnn...","nnnnnnnnnnnnnnnnnnnn....","nnnnnnnnnnnnnnnnnnnn....",".nnnnnnnnnnnnnnnnnnn....","..nnnn.nnnn..nnnn.nnn...","...nnn..nnn...nnn.nnn...","...kkk..kkk...kkk.kkk..."])];
+const GATOR=[sprO(["..........d.d.d.d.d.........",".........dgdgdgdgdgd....gg..","dd......dgggggggggggggggwkg.","gdd...dggggggggggggggggggggg",".gggdggggggggggggggggwgwgwgw","..gggggggggggggggggggggggggg","....llllllllllllllllllllll..","....dd..dd.......dd..dd.....","...dd..dd.......dd..dd......"]),sprO(["..........d.d.d.d.d.........",".........dgdgdgdgdgd....gg..",".......ddgggggggggggggggwkgg","dd...ddgggggggggggggggggwgwg","gddggggggggggggggggggg......",".ggggggggggggggggggggggwgwgw","....lllllllllllllllllllllggg",".....dd..dd.....dd..dd......","......dd..dd.....dd..dd....."])];
+const CAT=[sprO([".................s...s..","..ss.............ss.ss..",".s..s...........sssssss.",".s...............kkwkwkk","..s..............ssshsss","..ss.sssssssssssssswwss.","...sssMsssMsssMssssss...","...ssMsssMsssMsssssstt..","...sssssssssssssssttttn.","....sssssssssssssstttn..","....ss.ss....ss.ss......","....kk.kk....kk.kk......"]),sprO(["................s...s...",".ss.............ss.ss...","s..s...........sssssss..","s..............kkwkwkk..",".s..............ssshsss.",".ss..sssssssssssssswwss.","...sssMsssMsssMssssss...","...ssMsssMsssMsssssstt..","...sssssssssssssssttttn.","....sssssssssssssstttn..",".....ss.ss..ss.ss.......",".....kk.kk..kk.kk......."])];
 const HEART=spr([".hh.hh.","hhhhhhh","hhhhhhh",".hhhhh.","..hhh..","...h..."]);
 const HEART0=spr([".ee.ee.","eeeeeee","eeeeeee",".eeeee.","..eee..","...e..."]);
 const COIN=spr([".ccc.","ccycc","ccycc","ccycc",".ccc."]);
@@ -205,12 +205,16 @@ function sfx(n){
 // notas em semitons a partir de A3 (220 Hz) | scale: escala | key: tom | A/B: graus dos acordes de cada compasso
 // lead: timbre da melodia | dr: bateria (0 sem, 1 leve, 2 cheia) | arp: arpejo de fundo
 const MUS={
-  title:{bpm:100,key:3,scale:[0,2,4,5,7,9,11],A:[0,4,5,3],B:[3,4,0,5],lead:'triangle',dr:1,arp:1},
+  // tela inicial: tema fixo (fix = graus da melodia, -1 pausa) com seção B improvisada
+  title:{bpm:104,key:3,scale:[0,2,4,5,7,9,11],A:[0,4,5,3],B:[3,4,0,4],lead:'triangle',dr:1,arp:1,
+    fix:[7,-1,9,-1,11,-1,9,7,8,-1,7,-1,4,-1,-1,-1,7,-1,9,-1,11,-1,14,-1,11,-1,-1,9,7,-1,-1,-1]},
+  shop:{bpm:96,key:5,scale:[0,2,4,5,7,9,10],A:[0,3,4,3],B:[5,1,4,0],lead:'triangle',dr:1,arp:1}, // loja: tranquila
+  treasure:{bpm:84,key:7,scale:[0,2,4,6,7,9,11],A:[0,1,0,4],B:[3,1,4,4],lead:'sine',dr:0,arp:1}, // baú: brilhante
   lago:{bpm:118,key:3,scale:[0,2,4,5,7,9,11],A:[0,3,4,0],B:[5,3,4,4],lead:'square',dr:1,arp:0},
   floresta:{bpm:108,key:-2,scale:[0,2,3,5,7,9,10],A:[0,3,0,6],B:[2,3,4,0],lead:'triangle',dr:1,arp:1},
   pantano:{bpm:92,key:-5,scale:[0,1,3,5,7,8,10],A:[0,0,5,6],B:[3,0,6,0],lead:'sawtooth',dr:1,arp:1},
   cidade:{bpm:132,key:2,scale:[0,2,4,5,7,9,10],A:[0,6,3,0],B:[4,3,6,4],lead:'square',dr:2,arp:0},
-  boss:{bpm:150,key:0,scale:[0,2,3,5,7,8,11],A:[0,0,5,4],B:[3,4,0,4],lead:'sawtooth',dr:2,arp:1}
+  boss:{bpm:168,key:0,scale:[0,2,3,5,7,8,11],A:[0,0,5,4],B:[3,5,6,4],lead:'sawtooth',dr:3,arp:1,drive:1} // chefe: rápida e pesada
 };
 const BIO_MUS=['lago','floresta','pantano','cidade'];
 const RHY=[[1,0,1,0,1,0,1,0],[1,0,0,1,0,0,1,0],[1,1,0,1,0,1,1,0],[1,0,1,1,0,1,0,0],[1,0,0,0,1,0,1,1],[0,0,1,0,1,0,1,0],[1,1,1,0,1,0,0,0]];
@@ -240,12 +244,13 @@ function genPhrase(m){
     const r=prog[b],rh=RHY[(Math.random()*RHY.length)|0];
     for(let i=0;i<8;i++){
       const k=b*8+i,strong=i%4===0;
-      if(!rest&&rh[i]){
+      if(m.fix&&sec==='A'){const f=m.fix[k];PH.mel[k]=f<0?-1:st(f)+12}
+      else if(!rest&&rh[i]){
         let d=musDeg+[-2,-1,-1,1,1,2,0][(Math.random()*7)|0];
         if(strong){const ct=[r,r+2,r+4,r+7].map(x=>x+7);let bd=ct[0];for(const c of ct)if(Math.abs(c-d)<Math.abs(bd-d))bd=c;d=bd}
         d=Math.max(5,Math.min(15,d));musDeg=d;PH.mel[k]=st(d)+12;
       }else PH.mel[k]=-1;
-      PH.bass[k]=i===0||i===4||(i===6&&Math.random()<.5)?st(r)-12+(i===4&&Math.random()<.4?7:0):-1;
+      PH.bass[k]=m.drive?st(r)-12+(i%2?12:0):i===0||i===4||(i===6&&Math.random()<.5)?st(r)-12+(i===4&&Math.random()<.4?7:0):-1;
       PH.arp[k]=m.arp?st(r+[0,2,4,2][i%4]):-1;
     }
   }
@@ -254,7 +259,7 @@ function genPhrase(m){
 function music(){
   if(!AC||AC.state!=='running')return;
   if(muted||SAVE.opt.mus<=0||S==='dead'||paused){musNext=0;return}
-  const want=S!=='play'&&S!=='upgrade'?'title':CUR&&CUR.type==='boss'&&!CUR.cleared?'boss':BIO_MUS[Math.max(0,bioIdx)];
+  const t=CUR&&CUR.type,want=S!=='play'&&S!=='upgrade'?'title':t==='boss'&&!CUR.cleared?'boss':t==='shop'?'shop':t==='treasure'?'treasure':BIO_MUS[Math.max(0,bioIdx)];
   if(want!==musName){musName=want;musStep=0;musNext=0;musPh=0;genPhrase(MUS[want])}
   const m=MUS[musName],st=60/m.bpm/2,now=AC.currentTime;
   if(musNext<now)musNext=now+.05;
@@ -262,11 +267,11 @@ function music(){
     const i=musStep%32;
     if(i===0&&musStep>0)genPhrase(m);
     if(PH.mel[i]>=0)tone(PH.mel[i],m.lead,m.lead==='sawtooth'?.025:.045,st*(PH.mel[(i+1)%32]<0?1.6:.9),musNext);
-    if(PH.bass[i]>=0)tone(PH.bass[i],'triangle',.12,st*1.8,musNext);
+    if(PH.bass[i]>=0)tone(PH.bass[i],m.drive?'square':'triangle',m.drive?.05:.12,st*(m.drive?.8:1.8),musNext);
     if(PH.arp[i]>=0)tone(PH.arp[i]+12,'sine',.025,st*.8,musNext);
     if(m.dr){
-      if(i%8===0||(m.dr>1&&i%8===5))drum('kick',musNext);
-      if(i%8===4&&(m.dr>1||PH.sec==='B'))drum('snare',musNext);
+      if(m.dr>2?i%2===0:i%8===0||(m.dr>1&&i%8===5))drum('kick',musNext);
+      if(i%8===4&&(m.dr>1||PH.sec==='B')||(m.dr>2&&i%32===30))drum('snare',musNext);
       if(i%2===0||m.dr>1)drum('hat',musNext);
     }
     musStep++;musNext+=st;
@@ -299,10 +304,10 @@ const ENEMIES={
   kingslime:{spr:SLIME[0],fr:SLIME,hp:30,speed:17,r:14,k:3,col:'#2b8a48',coin:10,ai:'boss',atk:['summon','slam','ring','rain'],cd:2.2,min:'slime',boss:'Rei Gosma'},
   alphafox:{spr:FOX[0],fr:FOX,hp:24,speed:40,r:9,k:2,col:'#e8742c',coin:10,ai:'boss',atk:['dash','fan','burst','tele'],cd:1.7,boss:'Raposa Alfa'},
   kingcrow:{spr:CROW[0],fr:CROW,hp:22,speed:30,r:9,k:2,col:'#4a3b52',coin:10,ai:'boss',atk:['ring','fan','spiral','cross','rain'],cd:1.9,keep:1,boss:'Corvo Rei',fly:1},
-  swan:{big:1,spr:SWAN[0],fr:SWAN,hp:40,speed:34,r:11,k:2,col:'#1a1a2e',coin:14,ai:'boss',atk:['dash','spiral','fan','tele','cross'],cd:1.7,keep:1,boss:'Cisne Negro',fly:1},
-  bear:{big:1,spr:BEAR[0],fr:BEAR,hp:55,speed:26,r:12,k:2,col:'#8b5a2b',coin:16,ai:'boss',atk:['slam','dash','summon','ring','burst'],cd:1.8,min:'boar',boss:'Urso Pardo'},
-  gator:{big:1,spr:GATOR[0],fr:GATOR,hp:60,speed:30,r:12,k:2,col:'#2b8a48',coin:18,ai:'boss',atk:['dash','fan','summon','spiral','rain'],cd:1.6,min:'frog',boss:'Jacaré Rei'},
-  cat:{big:1,spr:CAT[0],fr:CAT,hp:70,speed:40,r:11,k:2,col:'#c9d1d9',coin:25,ai:'boss',atk:['dash','spiral','fan','slam','ring','tele','cross','burst','rain'],cd:1.4,min:'rat',boss:'Gato Ladrão'}
+  swan:{big:1,spr:SWAN[0],fr:SWAN,hp:40,speed:34,r:11,k:1,col:'#1a1a2e',coin:14,ai:'boss',atk:['dash','spiral','fan','tele','cross'],cd:1.7,keep:1,boss:'Cisne Negro',fly:1},
+  bear:{big:1,spr:BEAR[0],fr:BEAR,hp:55,speed:26,r:12,k:1,col:'#8b5a2b',coin:16,ai:'boss',atk:['slam','dash','summon','ring','burst'],cd:1.8,min:'boar',boss:'Urso Pardo'},
+  gator:{big:1,spr:GATOR[0],fr:GATOR,hp:60,speed:30,r:12,k:1,col:'#2b8a48',coin:18,ai:'boss',atk:['dash','fan','summon','spiral','rain'],cd:1.6,min:'frog',boss:'Jacaré Rei'},
+  cat:{big:1,spr:CAT[0],fr:CAT,hp:70,speed:40,r:11,k:1,col:'#c9d1d9',coin:25,ai:'boss',atk:['dash','spiral','fan','slam','ring','tele','cross','burst','rain'],cd:1.4,min:'rat',boss:'Gato Ladrão'}
 };
 const BOSSES=['kingslime','alphafox','kingcrow']; // chefes menores nas salas 5, 15, 25..., nesta ordem
 // o chefão de cada mapa (salas 10, 20, 30, 40) fica em BIOMES[].boss
@@ -449,6 +454,7 @@ const hpMul=()=>1+room*.12+Math.pow(Math.max(0,room-6),1.7)*.04;
 const enemyCount=()=>Math.min(16,2+room);
 const spdMul=()=>1+Math.min(room,40)*.02;
 const fireMul=()=>1+Math.min(room,30)*.015; // corvos atiram mais rápido com o tempo
+const COINMUL=.75; // menos moedas por sala (inimigos, chefes, elites e baús)
 const shotMul=()=>1+Math.min(room,40)*.008; // tiros inimigos mais rápidos a cada sala
 const eliteChance=()=>Math.min(.3,Math.max(0,room-4)*.015); // inimigos de elite aparecem com o tempo
 function pickEnemy(){
@@ -556,12 +562,12 @@ function dmgEnemy(j,n){
   if(e.hp>0){sfx('hit');return false}
   E.splice(j,1);kills++;burst(e.x,e.y,e.d.col,e.d.boss?30:8);sfx('kill');
   if(P.vamp&&P.hp<P.max&&(P.vm+=P.vamp)>=1){P.vm=0;P.hp++;burst(P.x,P.y,'#e63946',8);sfx('pick')} // vampirismo
-  if(e.el)for(let i=0;i<3;i++)drop(e.x,e.y,'coin'); // elite solta mais moedas
+  if(e.el)for(let i=0;i<2;i++)drop(e.x,e.y,'coin'); // elite solta mais moedas
   if(e.d.big){const n=e.d===ENEMIES.cat?3:1;SAVE.bread=(SAVE.bread||0)+n;save();runBread+=n;shopMsg='+'+n+' pão (Padaria)';shopMsgT=2.5}
   if(e.d.boss){shake=10;EB.length=0;bossKills++;
     if(e.d===ENEMIES.cat){bannerTxt='PÃO RECUPERADO!';bannerSub='mas a aventura continua...';bannerCol='#ffd23f';banner=3;clearT=-2.3}
-   for(let i=0;i<e.d.coin;i++)drop(e.x,e.y,'coin');drop(e.x,e.y,'heart')}
-  else{if(Math.random()<e.d.coin)drop(e.x,e.y,'coin');if(Math.random()<(P.hp<P.max?.07:.03))drop(e.x,e.y,'heart')}
+   for(let i=0;i<Math.round(e.d.coin*COINMUL);i++)drop(e.x,e.y,'coin');drop(e.x,e.y,'heart')}
+  else{if(Math.random()<e.d.coin*COINMUL)drop(e.x,e.y,'coin');if(Math.random()<(P.hp<P.max?.07:.03))drop(e.x,e.y,'heart')}
   return true;
 }
 /* ===== CHEFES ===== */
@@ -969,7 +975,7 @@ function update(dt){
   // baú do tesouro
   if(chest&&!chest.open&&Math.hypot(P.x-chest.x,P.y-chest.y)<14){
     chest.open=true;sfx('buy');burst(chest.x,chest.y,'#ffd23f',14);
-    for(let i=0;i<5+((room/2)|0);i++)drop(chest.x,chest.y,'coin');
+    for(let i=0;i<Math.round((5+((room/2)|0))*COINMUL);i++)drop(chest.x,chest.y,'coin');
     choices=pick3().slice(0,2);choices.push(weaponOffer());S='upgrade';sel=0;return;
   }
 
