@@ -6,21 +6,21 @@
 - [x] Chefes diferentes a cada 5 salas
 
 ## Progressão
-- [ ] Itens que caem dos inimigos (corações, moedas)
-- [ ] Loja entre salas para gastar moedas
-- [ ] Upgrades permanentes entre runs
+- [x] Itens que caem dos inimigos (corações, moedas)
+- [x] Loja entre salas para gastar moedas
+- [x] Upgrades permanentes entre runs
 
 ## Mundo
-- [ ] Salas com obstáculos (pedras, lagos)
-- [ ] Portas e mapa de salas
-- [ ] Armadilhas
+- [x] Salas com obstáculos (pedras, lagos)
+- [x] Portas e mapa de salas
+- [x] Armadilhas
 
 ## Áudio e visual
-- [ ] Música de fundo sintetizada
-- [ ] Animação de caminhada do pato
-- [ ] Partículas de água e penas
+- [x] Música de fundo sintetizada
+- [x] Animação de caminhada do pato
+- [x] Partículas de água e penas
 
 ## Qualidade
-- [ ] Controles de gamepad
-- [ ] Menu de opções (volume, controles)
-- [ ] Balanceamento de dificuldade
+- [x] Controles de gamepad
+- [x] Menu de opções (volume, controles)
+- [x] Balanceamento de dificuldade

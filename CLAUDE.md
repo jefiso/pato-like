@@ -7,13 +7,15 @@ Roguelike de navegador com um pato pixelado. Arquivo único: `index.html` (HTML 
 - Resolução lógica 320x180; o canvas é escalado para a resolução real da tela (sprites pixelados, texto nítido).
 - Loop com passo fixo de 60 Hz (`update(dt)` e `render()` separados).
 - Sprites são definidos como texto (função `spr`) e a paleta fica em `PAL`.
-- Dados extensíveis em tabelas: `ENEMIES` (inimigos), `UPS` (upgrades), `SFX` (sons sintetizados).
-- Não usar localStorage além do recorde (`pato_best`), sempre dentro de try/catch.
+- Dados extensíveis em tabelas: `ENEMIES` (inimigos), `BOSSES` (ordem dos chefes), `UPS` (upgrades da run), `PERM` (upgrades permanentes do Ninho), `SFX` (sons sintetizados), `MUS` (músicas).
+- Curva de dificuldade concentrada na seção DIFICULDADE (`hpMul`, `enemyCount`, `spdMul`, `fireMul`, `pickEnemy`).
+- Entradas (teclado, toque, controle) viram ações em `press()`: up/down/left/right/ok/back/pause/mute/n1-n3.
+- localStorage só com duas chaves, sempre dentro de try/catch: `pato_best` (recorde) e `pato_save` (penas, upgrades permanentes e opções).
 - Textos do jogo em português do Brasil.
 - Cuidar do desempenho: evitar criar objetos pesados dentro do loop e manter o limite de partículas.
 
 ## Como testar
-Abrir `index.html` no navegador (teclado: WASD/setas, Espaço quack, P pausa, M som; touch: arrastar, botão do pato para o quack).
+Abrir `index.html` no navegador (teclado: WASD/setas, Espaço quack, P/Esc pausa, M som; touch: arrastar, botão do pato para o quack, tocar no topo pausa; controle: analógico, A quack, Start pausa).
 
 ## Fluxo de trabalho
 Antes de cada `git push`, resuma as mudanças e peça confirmação.
