@@ -1,5 +1,5 @@
 // Casco de desktop (Electron) para o Rougue Pato.
-// O jogo em si continua todo no index.html.
+// O jogo em si continua todo no index.html (na raiz do projeto).
 const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
 
@@ -27,7 +27,7 @@ function criarJanela() {
   });
   win.setAspectRatio(16 / 9);
   Menu.setApplicationMenu(null);
-  win.loadFile(path.join(__dirname, 'index.html'));
+  win.loadFile(path.join(__dirname, '..', 'index.html'));
 
   // F11 alterna tela cheia
   win.webContents.on('before-input-event', (e, input) => {

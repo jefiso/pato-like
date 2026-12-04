@@ -153,6 +153,11 @@ def tree(d, x, y, r, rng, base=(46, 92, 48)):
 
 
 def save(img, name):
+    # as imagens vão para ferramentas/fundos/ (ao lado deste script)
+    import os
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fundos")
+    os.makedirs(pasta, exist_ok=True)
+    name = os.path.join(pasta, name)
     Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB").save(name, optimize=True)
 
 

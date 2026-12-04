@@ -2,7 +2,7 @@
   "name": "rougue-pato",
   "version": "0.3.0",
   "description": "Roguelike de um pato pixelado que quer o pão de volta",
-  "main": "main.js",
+  "main": "desktop/main.js",
   "author": "Seu Nome",
   "license": "UNLICENSED",
   "scripts": {
@@ -10,7 +10,7 @@
     "dist:win": "electron-builder --win dir",
     "dist:mac": "electron-builder --mac dir",
     "dist:linux": "electron-builder --linux dir",
-    "servir": "node servidor.js",
+    "servir": "node ferramentas/servidor.js",
     "dist:portable": "electron-builder --win portable",
     "dist:setup": "electron-builder --win nsis"
   },
@@ -19,7 +19,7 @@
     "productName": "Rougue Pato",
     "files": [
       "index.html",
-      "main.js",
+      "desktop/main.js",
       "package.json"
     ],
     "directories": {

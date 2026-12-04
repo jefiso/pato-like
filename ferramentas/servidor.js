@@ -1,5 +1,5 @@
 // Servidor local sem dependências: deixa outras pessoas da mesma rede (Wi-Fi) jogarem no navegador.
-// Uso: npm run servir   (ou: node servidor.js)
+// Uso: npm run servir   (ou: node ferramentas/servidor.js)
 const http = require('http');
 const fs = require('fs');
 const os = require('os');
@@ -9,7 +9,7 @@ const PORTA = process.env.PORT || 8080;
 http.createServer((req, res) => {
   if (req.url === '/' || req.url.startsWith('/?') || req.url === '/index.html') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-    fs.createReadStream(path.join(__dirname, 'index.html')).pipe(res);
+    fs.createReadStream(path.join(__dirname, '..', 'index.html')).pipe(res);
   } else {
     res.writeHead(404); res.end('Não encontrado');
   }
