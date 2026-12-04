@@ -12,3 +12,6 @@ node_modules/
 
 # Segredos
 .env
+
+# Build do Electron
+dist/

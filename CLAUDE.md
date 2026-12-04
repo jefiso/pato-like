@@ -19,3 +19,6 @@ Abrir `index.html` no navegador (teclado: WASD/setas, Espaço quack, P/Esc pausa
 
 ## Fluxo de trabalho
 Antes de cada `git push`, resuma as mudanças e peça confirmação.
+
+## Desktop
+`main.js` e `package.json` empacotam o `index.html` com Electron (`npm start`, `npm run dist:portable`, `npm run dist:win`). `servidor.js` (`npm run servir`) serve o jogo na rede local. O jogo não depende do Electron e continua rodando direto no navegador. Não adicionar dependências de runtime.

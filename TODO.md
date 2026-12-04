@@ -24,3 +24,9 @@
 - [x] Controles de gamepad
 - [x] Menu de opções (volume, controles)
 - [x] Balanceamento de dificuldade
+
+## Steam
+- [x] Esqueleto do Electron (main.js, package.json) e servidor de rede
+- [ ] Ícone do app e capa da loja
+- [ ] Integrar Steamworks (conquistas, nuvem)
+- [ ] Conta no Steamworks e página da loja
