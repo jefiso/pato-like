@@ -21,37 +21,14 @@ Roguelike de navegador com um pato pixelado. Feito em HTML + JavaScript puro (ca
 - P / Esc / Start: pausar (mapa e opções) | M: som on/off
 - Opções: volume de efeitos e música, tremor da tela e lista de controles
 
-## Pastas
+## Arquivos
 ```
-index.html          o jogo inteiro (abra no navegador)
-INICIAR-JOGO.bat    abre o jogo como programa (Windows)
-CRIAR-EXE.bat       gera o .exe portátil em dist/
-package.json        configuração do Electron e dos comandos npm
-desktop/            main.js: a janela do programa (Electron)
-ferramentas/        servidor.js (jogar na rede local) e gen_bg.py (gerador antigo de fundos, não usado)
-docs/               TODO.md e anotações
+index.html          o jogo inteiro
+INICIAR-JOGO.bat    duplo clique abre o jogo no navegador (Windows)
 ```
 
 ## Rodar localmente
-Abra o `index.html` no navegador.
-
-## Versão desktop (Electron)
-Precisa do [Node.js](https://nodejs.org) instalado. No Windows, o jeito mais fácil:
-- **`INICIAR-JOGO.bat`** (duplo clique): instala o necessário na primeira vez e abre o jogo como programa.
-- **`CRIAR-EXE.bat`** (duplo clique): gera um único `.exe` portátil na pasta `dist/`, pronto para mandar a amigos.
-
-Pelo terminal:
-```bash
-npm install --save-dev electron electron-builder   # só na primeira vez
-npm start                # abre o jogo como programa (F11 = tela cheia)
-npm run dist:portable    # um único .exe portátil (dist/)
-npm run dist:setup       # instalador Setup.exe (dist/)
-npm run dist:win         # pasta win-unpacked (formato para enviar à Steam)
-```
-O `.exe` não é assinado, então o Windows pode avisar "Windows protegeu o computador". Quem for abrir clica em **Mais informações → Executar assim mesmo**. Antes de publicar, troque `author` e `appId` no `package.json`.
-
-## Jogar com outras pessoas da mesma rede
-`npm run servir` (ou `node ferramentas/servidor.js`) abre um servidor local e mostra um endereço como `http://192.168.x.x:8080`. Quem estiver no mesmo Wi-Fi abre esse endereço no navegador (inclusive no celular, com controle por toque).
+Dê dois cliques no `INICIAR-JOGO.bat` ou abra o `index.html` no navegador. Não precisa instalar nada.
 
 ## Publicar no GitHub Pages
 Settings → Pages → Branch: `main` / root.
