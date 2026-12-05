@@ -13,7 +13,11 @@ Roguelike de navegador com um pato pixelado. Feito em HTML + JavaScript puro (ca
 - Chefes menores nas salas 5, 15, 25 e 35 e um chefão por mapa nas salas 10, 20, 30 e 40 (Cisne Negro, Urso Pardo, Jacaré Rei e Gato Ladrão). Abaixo de metade da vida eles entram em fúria
 - Cuidado com pedras (bloqueiam tiros), lagos (o pato nada; inimigos ficam lentos) e espinhos (ferem todo mundo)
 - Inimigos que piscam estão prestes a atacar
+- O pato só atira em quem está no alcance e à vista (pedras bloqueiam o tiro)
+- Upgrades da run incluem dano em área, barreira que recarrega, vampirismo e luneta (alcance). Máximo de 8 corações
 - No fim de cada run você ganha penas: gaste no **Ninho** (menu inicial) em upgrades permanentes
+- Os chefões dos mapas soltam **pães**: gaste na **Padaria** (menu inicial)
+- Inimigos ficam mais fortes a cada sala e às vezes aparecem em versão de elite (brilho dourado)
 - P / Esc / Start: pausar (mapa e opções) | M: som on/off
 - Opções: volume de efeitos e música, tremor da tela e lista de controles
 
@@ -24,7 +28,7 @@ INICIAR-JOGO.bat    abre o jogo como programa (Windows)
 CRIAR-EXE.bat       gera o .exe portátil em dist/
 package.json        configuração do Electron e dos comandos npm
 desktop/            main.js: a janela do programa (Electron)
-ferramentas/        servidor.js (jogar na rede local) e gen_bg.py (gera os fundos dos mapas)
+ferramentas/        servidor.js (jogar na rede local) e gen_bg.py (gerador antigo de fundos, não usado)
 docs/               TODO.md e anotações
 ```
 
