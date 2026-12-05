@@ -7,14 +7,6 @@ out/
 .DS_Store
 Thumbs.db
 
-# Node (caso use ferramentas no futuro)
-node_modules/
 
 # Segredos
 .env
-
-# Build do Electron
-dist/
-
-# Imagens geradas por ferramentas/gen_bg.py (já vão embutidas no index.html)
-ferramentas/fundos/
